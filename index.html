@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>선물하기 좋은 날</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9973A;
+      --gold-light: #E8C97A;
+      --gold-pale: #F9F1E0;
+      --cream: #FDFAF4;
+      --dark: #1C1710;
+      --brown: #4A3728;
+      --brown-mid: #7A5C42;
+      --gray: #8A7D72;
+      --white: #FFFFFF;
+      --ribbon: #C0392B;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(253,250,244,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,151,58,0.18);
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 24px rgba(74,55,40,0.07);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links a:hover {
+      background: var(--gold-pale);
+      color: var(--gold);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-login {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      background: transparent;
+      border: 1.5px solid rgba(201,151,58,0.35);
+      padding: 8px 20px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-login:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-pale);
+    }
+
+    .btn-signup {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--brown) 0%, var(--gold) 100%);
+      border: none;
+      padding: 9px 22px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 14px rgba(201,151,58,0.3);
+    }
+
+    .btn-signup:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,151,58,0.45);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding-top: 72px;
+      min-height: 100vh;
+      background: linear-gradient(165deg, var(--cream) 0%, #F0E8D6 50%, var(--gold-pale) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,151,58,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,55,40,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 48px 60px;
+    }
+
+    .hero-title-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.8s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201,151,58,0.12);
+      border: 1px solid rgba(201,151,58,0.3);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 24px;
+      letter-spacing: 0.8px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.25;
+      letter-spacing: -1px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--gold), #E07030);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--gray);
+      font-weight: 300;
+      letter-spacing: 0.3px;
+      line-height: 1.8;
+    }
+
+    /* ── CATEGORY CHIPS ── */
+    .category-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 32px 0;
+      animation: fadeInUp 0.8s 0.2s ease both;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid rgba(201,151,58,0.25);
+      background: var(--white);
+      color: var(--brown-mid);
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(201,151,58,0.3);
+    }
+
+    /* ── PRODUCT GRID ── */
+    .products-section {
+      animation: fadeInUp 0.8s 0.35s ease both;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1100px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 780px)  { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px)  { .products-grid { grid-template-columns: 1fr; } }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(74,55,40,0.07);
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(74,55,40,0.14);
+    }
+
+    .product-card:nth-child(1) { animation: fadeInUp 0.6s 0.4s ease both; }
+    .product-card:nth-child(2) { animation: fadeInUp 0.6s 0.5s ease both; }
+    .product-card:nth-child(3) { animation: fadeInUp 0.6s 0.6s ease both; }
+    .product-card:nth-child(4) { animation: fadeInUp 0.6s 0.7s ease both; }
+    .product-card:nth-child(5) { animation: fadeInUp 0.6s 0.75s ease both; }
+    .product-card:nth-child(6) { animation: fadeInUp 0.6s 0.8s ease both; }
+    .product-card:nth-child(7) { animation: fadeInUp 0.6s 0.85s ease both; }
+    .product-card:nth-child(8) { animation: fadeInUp 0.6s 0.9s ease both; }
+
+    .cert-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: linear-gradient(135deg, var(--gold), #E07030);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      z-index: 1;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s;
+      z-index: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .wish-btn:hover { transform: scale(1.15); background: #FFF; }
+    .wish-btn.active { color: var(--ribbon); }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #F5EDD8 0%, #EDE0C4 100%);
+      font-size: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img-emoji {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #F5EDD8 0%, #EDE0C4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-img-emoji {
+      transform: scale(1.06);
+    }
+
+    .product-info {
+      padding: 16px 18px 20px;
+    }
+
+    .product-category {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .product-desc {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .product-price small {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--gray);
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .stars {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* ── SECTION DIVIDER ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 70px 0 36px;
+    }
+
+    .section-label::before, .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,151,58,0.3), transparent);
+    }
+
+    .section-label h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--brown);
+      white-space: nowrap;
+    }
+
+    /* ── TRUST BAND ── */
+    .trust-band {
+      background: var(--white);
+      border-top: 1px solid rgba(201,151,58,0.12);
+      border-bottom: 1px solid rgba(201,151,58,0.12);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      margin-top: 80px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--brown-mid);
+      font-weight: 500;
+    }
+
+    .trust-icon {
+      width: 36px; height: 36px;
+      background: var(--gold-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.55);
+      padding: 48px;
+      margin-top: 80px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand .logo { color: var(--gold-light); font-size: 17px; margin-bottom: 12px; display: flex; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.4); }
+
+    .footer-col h4 { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.8); margin-bottom: 14px; letter-spacing: 0.5px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 9px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 40px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ── MODAL OVERLAY ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20,14,8,0.6);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 44px 40px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 32px 80px rgba(20,14,8,0.25);
+      position: relative;
+      animation: scaleIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 20px;
+      background: var(--gold-pale);
+      border: none;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--brown-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover { background: var(--gold); color: var(--white); }
+
+    .modal-logo {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .modal-logo .logo-icon-lg {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(201,151,58,0.3);
+    }
+
+    .modal h2 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brown);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--gray);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      margin-bottom: 7px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(201,151,58,0.22);
+      border-radius: 12px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      background: var(--cream);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--gold);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(201,151,58,0.1);
+    }
+
+    .form-group input::placeholder { color: rgba(138,125,114,0.6); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-hint {
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 5px;
+    }
+
+    .agree-box {
+      background: var(--gold-pale);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .agree-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--brown-mid);
+    }
+
+    .agree-item:last-child { margin-bottom: 0; }
+
+    .agree-item input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .agree-item a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-modal-primary {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--brown) 0%, var(--gold) 100%);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: all 0.2s;
+      box-shadow: 0 6px 20px rgba(201,151,58,0.3);
+    }
+
+    .btn-modal-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(201,151,58,0.4);
+    }
+
+    .modal-divider {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray);
+      margin: 18px 0;
+      position: relative;
+    }
+
+    .modal-divider::before, .modal-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%; width: 38%;
+      height: 1px;
+      background: rgba(201,151,58,0.2);
+    }
+
+    .modal-divider::before { left: 0; }
+    .modal-divider::after { right: 0; }
+
+    .social-btns {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-social {
+      flex: 1;
+      padding: 11px;
+      border: 1.5px solid rgba(201,151,58,0.2);
+      border-radius: 12px;
+      background: var(--white);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brown-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .btn-social:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+    .modal-switch {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 16px;
+    }
+
+    .modal-switch button {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .modal-switch button:hover { text-decoration: underline; }
+
+    .forgot-link {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .forgot-link a {
+      font-size: 12px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .forgot-link a:hover { text-decoration: underline; }
+
+    /* ── SIGNUP PAGE ── */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 72px;
+      background: linear-gradient(160deg, var(--cream) 0%, #F0E8D6 100%);
+    }
+
+    .page.active { display: block; }
+
+    .signup-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .signup-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .signup-header h1 {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .signup-header p {
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    .signup-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+
+    .step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .step::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      right: -50%;
+      width: 100%;
+      height: 2px;
+      background: rgba(201,151,58,0.2);
+    }
+
+    .step:last-child::after { display: none; }
+
+    .step-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(201,151,58,0.15);
+      color: var(--gray);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step.done .step-dot {
+      background: linear-gradient(135deg, var(--brown), var(--gold));
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 11px;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .step.done .step-label { color: var(--gold); }
+
+    .signup-card {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 8px 40px rgba(74,55,40,0.08);
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      background: var(--brown);
+      color: var(--white);
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(20,14,8,0.25);
+      transform: translateY(120%);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.show { transform: translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      .hero-inner { padding: 60px 20px 40px; }
+      .trust-band { padding: 20px; gap: 20px; }
+      footer { padding: 40px 20px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .modal { padding: 36px 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-left">
+      <a href="#" class="logo" onclick="showPage('home'); return false;">
+        <div class="logo-icon">🎁</div>
+        선물하기 좋은 날
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about" onclick="showPage('home'); setTimeout(()=>document.getElementById('about').scrollIntoView({behavior:'smooth'}),100); return false;">회사소개</a></li>
+          <li><a href="#products" onclick="showPage('home'); setTimeout(()=>document.getElementById('products').scrollIntoView({behavior:'smooth'}),100); return false;">제품소개</a></li>
+          <li><a href="#cert" onclick="showPage('home'); setTimeout(()=>document.getElementById('cert').scrollIntoView({behavior:'smooth'}),100); return false;">인증제품</a></li>
+          <li><a href="#" onclick="showPage('home'); return false;">이벤트</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header-right">
+      <button class="btn-login" onclick="openModal('login')">로그인</button>
+      <button class="btn-signup" onclick="openModal('signup')">회원가입</button>
+    </div>
+  </header>
+
+  <!-- ── HOME PAGE ── -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-title-wrap">
+          <div class="hero-badge">✦ 각 분야 전문가 인증 셀렉트샵</div>
+          <h1 class="hero-title">
+            마음을 담은<br/><span>특별한 선물</span>을 찾으세요
+          </h1>
+          <p class="hero-sub">전문가가 직접 인증한 프리미엄 제품만을 엄선하여 소개합니다<br/>소중한 사람에게 가장 좋은 것만 선물하세요</p>
+        </div>
+
+        <div class="category-row">
+          <div class="chip active" onclick="filterCategory(this,'all')">🎀 전체보기</div>
+          <div class="chip" onclick="filterCategory(this,'food')">🍯 식품·건강</div>
+          <div class="chip" onclick="filterCategory(this,'beauty')">💄 뷰티·케어</div>
+          <div class="chip" onclick="filterCategory(this,'life')">🏡 생활·홈</div>
+          <div class="chip" onclick="filterCategory(this,'fashion')">👗 패션·잡화</div>
+          <div class="chip" onclick="filterCategory(this,'kids')">🧸 아이·키즈</div>
+        </div>
+
+        <div class="products-section" id="products">
+          <div class="products-grid" id="product-grid">
+
+            <div class="product-card" data-cat="food">
+              <span class="cert-badge">✓ 식품안전인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🍯</div>
+              <div class="product-info">
+                <div class="product-category">식품·건강</div>
+                <div class="product-name">제주 야생화 천연 꿀 선물세트</div>
+                <div class="product-desc">청정 제주 자연에서 채취한 비가열 생꿀로 HACCP 인증을 받았습니다</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩48,000<small> /500g</small></div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="beauty">
+              <span class="cert-badge">✓ 피부임상인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🌿</div>
+              <div class="product-info">
+                <div class="product-category">뷰티·케어</div>
+                <div class="product-name">유기농 히알루론산 수분크림</div>
+                <div class="product-desc">12가지 식물성 성분, 피부과 임상 테스트 완료된 저자극 보습크림</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩62,000<small> /50ml</small></div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="life">
+              <span class="cert-badge">✓ KC안전인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">☕</div>
+              <div class="product-info">
+                <div class="product-category">생활·홈</div>
+                <div class="product-name">핸드드립 커피 기프트 박스</div>
+                <div class="product-desc">바리스타 챔피언이 선별한 세계 단일 원산지 스페셜티 원두 5종 세트</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩55,000<small> /5종</small></div>
+                    <div class="stars">★★★★☆</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="fashion">
+              <span class="cert-badge">✓ 品質보증인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🧣</div>
+              <div class="product-info">
+                <div class="product-category">패션·잡화</div>
+                <div class="product-name">캐시미어 울 머플러</div>
+                <div class="product-desc">몽골산 100% 캐시미어 울, 섬유 전문가 품질 인증 핸드메이드 제품</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩128,000</div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="food">
+              <span class="cert-badge">✓ 유기농인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🍵</div>
+              <div class="product-info">
+                <div class="product-category">식품·건강</div>
+                <div class="product-name">보성 유기농 녹차 세트</div>
+                <div class="product-desc">농림부 유기농 인증을 받은 국내산 녹차, 전통 방식으로 제조</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩42,000<small> /3종</small></div>
+                    <div class="stars">★★★★☆</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="kids">
+              <span class="cert-badge">✓ KC어린이제품인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🧸</div>
+              <div class="product-info">
+                <div class="product-category">아이·키즈</div>
+                <div class="product-name">유아 천연소재 봉제인형</div>
+                <div class="product-desc">KC 안전검사 통과, 유해물질 無 오가닉 코튼 사용 어린이 완구</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩38,000</div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="beauty">
+              <span class="cert-badge">✓ 비건인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🕯️</div>
+              <div class="product-info">
+                <div class="product-category">뷰티·케어</div>
+                <div class="product-name">아로마 소이 캔들 기프트셋</div>
+                <div class="product-desc">100% 천연 소이왁스, 비건 인증 프리미엄 향초 선물세트 3구 구성</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩56,000<small> /3구</small></div>
+                    <div class="stars">★★★★★</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-card" data-cat="life">
+              <span class="cert-badge">✓ 특허인증</span>
+              <button class="wish-btn" onclick="toggleWish(this)">🤍</button>
+              <div class="product-img-emoji">🧘</div>
+              <div class="product-info">
+                <div class="product-category">생활·홈</div>
+                <div class="product-name">대나무 천연 목침 안마기</div>
+                <div class="product-desc">특허 받은 인체공학 설계, 대나무 천연 소재 경추·어깨 전용 안마기</div>
+                <div class="product-footer">
+                  <div>
+                    <div class="product-price">₩89,000</div>
+                    <div class="stars">★★★★☆</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TRUST BAND -->
+        <div class="trust-band" id="cert">
+          <div class="trust-item"><div class="trust-icon">🏆</div><div><strong>전문가 인증</strong><br/>각 분야 공인기관 검증</div></div>
+          <div class="trust-item"><div class="trust-icon">🚚</div><div><strong>무료 배송</strong><br/>5만원 이상 전국 무료</div></div>
+          <div class="trust-item"><div class="trust-icon">🎀</div><div><strong>프리미엄 포장</strong><br/>고급 선물 포장 기본 제공</div></div>
+          <div class="trust-item"><div class="trust-icon">↩️</div><div><strong>30일 교환보장</strong><br/>100% 만족 교환·환불</div></div>
+          <div class="trust-item"><div class="trust-icon">🔒</div><div><strong>안전 결제</strong><br/>SSL 보안 암호화 결제</div></div>
+        </div>
+
+      </div><!-- /hero-inner -->
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" style="background:var(--white); padding:80px 48px;">
+      <div style="max-width:1280px; margin:0 auto;">
+        <div class="section-label">
+          <h2>🏢 회사 소개</h2>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+          <div>
+            <p style="font-family:'Noto Serif KR',serif; font-size:26px; font-weight:700; color:var(--brown); line-height:1.4; margin-bottom:20px;">
+              진심을 담은 선물,<br/>인증된 품질로 전합니다
+            </p>
+            <p style="font-size:14px; color:var(--gray); line-height:1.9; margin-bottom:16px;">
+              <strong>선물하기 좋은 날</strong>은 식품안전, 피부임상, 환경인증, KC안전인증 등 각 분야의 공인된 인증 기준을 충족한 제품만을 엄선하여 소비자에게 제공하는 큐레이션 셀렉트샵입니다.
+            </p>
+            <p style="font-size:14px; color:var(--gray); line-height:1.9;">
+              단순히 좋아 보이는 제품이 아닌, 믿을 수 있는 인증과 검증을 거친 제품으로 선물을 받는 사람이 진심으로 기뻐할 수 있도록 함께합니다.
+            </p>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div style="background:var(--gold-pale); border-radius:16px; padding:24px; text-align:center;">
+              <div style="font-size:36px; margin-bottom:8px;">500+</div>
+              <div style="font-size:12px; color:var(--brown-mid); font-weight:600;">인증 제품</div>
+            </div>
+            <div style="background:var(--gold-pale); border-radius:16px; padding:24px; text-align:center;">
+              <div style="font-size:36px; margin-bottom:8px;">50K+</div>
+              <div style="font-size:12px; color:var(--brown-mid); font-weight:600;">누적 회원</div>
+            </div>
+            <div style="background:var(--gold-pale); border-radius:16px; padding:24px; text-align:center;">
+              <div style="font-size:36px; margin-bottom:8px;">4.9★</div>
+              <div style="font-size:12px; color:var(--brown-mid); font-weight:600;">평균 만족도</div>
+            </div>
+            <div style="background:var(--gold-pale); border-radius:16px; padding:24px; text-align:center;">
+              <div style="font-size:36px; margin-bottom:8px;">30+</div>
+              <div style="font-size:12px; color:var(--brown-mid); font-weight:600;">파트너 인증기관</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="logo" href="#" style="margin-bottom:14px; display:flex;">
+            <div class="logo-icon" style="width:28px;height:28px;font-size:14px;">🎁</div>
+            선물하기 좋은 날
+          </a>
+          <p>각 분야 전문 인증 제품만을<br/>엄선하여 소개하는<br/>프리미엄 선물 큐레이션 플랫폼</p>
+        </div>
+        <div class="footer-col">
+          <h4>고객 서비스</h4>
+          <ul>
+            <li><a href="#">자주 묻는 질문</a></li>
+            <li><a href="#">배송·반품 안내</a></li>
+            <li><a href="#">1:1 문의</a></li>
+            <li><a href="#">제품 문의</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>서비스</h4>
+          <ul>
+            <li><a href="#">인증 기준 안내</a></li>
+            <li><a href="#">판매자 입점</a></li>
+            <li><a href="#">기업 단체주문</a></li>
+            <li><a href="#">선물 추천 서비스</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>회사</h4>
+          <ul>
+            <li><a href="#">회사소개</a></li>
+            <li><a href="#">채용</a></li>
+            <li><a href="#">이용약관</a></li>
+            <li><a href="#">개인정보처리방침</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 선물하기 좋은 날. All rights reserved.</span>
+        <span>사업자등록번호: 123-45-67890 | 통신판매업신고: 제2025-서울-0000호</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-home -->
+
+  <!-- ── SIGNUP PAGE ── -->
+  <div id="page-signup" class="page">
+    <div class="signup-container">
+      <div class="signup-header">
+        <div style="font-size:52px; margin-bottom:12px;">🎁</div>
+        <h1>회원가입</h1>
+        <p>선물하기 좋은 날의 회원이 되어 특별한 혜택을 누리세요</p>
+      </div>
+
+      <div class="signup-steps">
+        <div class="step done" id="step1">
+          <div class="step-dot">1</div>
+          <div class="step-label">약관 동의</div>
+        </div>
+        <div class="step done" id="step2">
+          <div class="step-dot">2</div>
+          <div class="step-label">정보 입력</div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-dot">3</div>
+          <div class="step-label">가입 완료</div>
+        </div>
+      </div>
+
+      <div class="signup-card">
+        <div class="agree-box" style="margin-bottom:24px;">
+          <div class="agree-item">
+            <input type="checkbox" id="agree-all" onchange="toggleAllAgree(this)"/>
+            <label for="agree-all" style="font-weight:700; color:var(--brown); cursor:pointer;">전체 동의</label>
+          </div>
+          <hr style="border:none;border-top:1px solid rgba(201,151,58,0.2);margin:10px 0;">
+          <div class="agree-item">
+            <input type="checkbox" class="agree-check"/><span>[필수] 만 14세 이상입니다</span>
+          </div>
+          <div class="agree-item">
+            <input type="checkbox" class="agree-check"/><span>[필수] <a href="#">이용약관</a>에 동의합니다</span>
+          </div>
+          <div class="agree-item">
+            <input type="checkbox" class="agree-check"/><span>[필수] <a href="#">개인정보 수집·이용</a>에 동의합니다</span>
+          </div>
+          <div class="agree-item">
+            <input type="checkbox" class="agree-check"/><span>[선택] 마케팅 정보 수신에 동의합니다</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>이름 *</label>
+            <input type="text" placeholder="홍길동"/>
+          </div>
+          <div class="form-group">
+            <label>생년월일 *</label>
+            <input type="date"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>아이디 *</label>
+          <input type="text" placeholder="영문, 숫자 포함 6~20자"/>
+          <div class="form-hint">영문 소문자, 숫자 사용 가능 (특수문자 불가)</div>
+        </div>
+
+        <div class="form-group">
+          <label>비밀번호 *</label>
+          <input type="password" placeholder="영문+숫자+특수문자 8~20자"/>
+        </div>
+
+        <div class="form-group">
+          <label>비밀번호 확인 *</label>
+          <input type="password" placeholder="비밀번호를 다시 입력해주세요"/>
+        </div>
+
+        <div class="form-group">
+          <label>이메일 *</label>
+          <input type="email" placeholder="example@email.com"/>
+        </div>
+
+        <div class="form-group">
+          <label>휴대폰 번호 *</label>
+          <div style="display:flex; gap:8px;">
+            <input type="tel" placeholder="010-0000-0000" style="flex:1;"/>
+            <button style="padding:12px 16px; background:var(--gold-pale); border:1.5px solid rgba(201,151,58,0.3); border-radius:12px; color:var(--brown); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; font-family:'Noto Sans KR',sans-serif;" onclick="showToast('인증번호가 발송되었습니다 📱')">인증번호 발송</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>주소 (선택)</label>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="text" placeholder="우편번호" style="flex:1;"/>
+            <button style="padding:12px 16px; background:var(--gold-pale); border:1.5px solid rgba(201,151,58,0.3); border-radius:12px; color:var(--brown); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; font-family:'Noto Sans KR',sans-serif;">주소 검색</button>
+          </div>
+          <input type="text" placeholder="상세 주소를 입력해주세요" style="width:100%; padding:12px 16px; border:1.5px solid rgba(201,151,58,0.22); border-radius:12px; font-family:'Noto Sans KR',sans-serif; font-size:14px; outline:none; background:var(--cream);"/>
+        </div>
+
+        <button class="btn-modal-primary" style="margin-top:8px;" onclick="completeSignup()">가입 완료하기 🎉</button>
+
+        <div class="modal-switch" style="margin-top:20px;">
+          이미 계정이 있으신가요? <button onclick="showPage('home'); openModal('login');">로그인하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOGIN MODAL ── -->
+  <div id="modal-login" class="modal-overlay" onclick="closeOnOverlay(event, 'login')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('login')">✕</button>
+      <div class="modal-logo">
+        <div class="logo-icon-lg">🎁</div>
+        <h2>로그인</h2>
+        <p class="modal-sub">선물하기 좋은 날에 오신 것을 환영합니다</p>
+      </div>
+
+      <div class="social-btns">
+        <button class="btn-social">🟡 카카오 로그인</button>
+        <button class="btn-social">🟢 네이버 로그인</button>
+        <button class="btn-social">🔵 구글 로그인</button>
+      </div>
+
+      <div class="modal-divider">또는 이메일로 로그인</div>
+
+      <div class="form-group">
+        <label>아이디 또는 이메일</label>
+        <input type="text" placeholder="아이디 또는 이메일을 입력하세요" id="login-id"/>
+      </div>
+
+      <div class="form-group">
+        <label>비밀번호</label>
+        <input type="password" placeholder="비밀번호를 입력하세요" id="login-pw" onkeydown="if(event.key==='Enter') doLogin()"/>
+      </div>
+
+      <div class="forgot-link">
+        <a href="#">아이디 찾기 · 비밀번호 찾기</a>
+      </div>
+
+      <button class="btn-modal-primary" onclick="doLogin()">로그인</button>
+
+      <div class="modal-switch">
+        아직 회원이 아니신가요? <button onclick="closeModal('login'); openModal('signup');">회원가입</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SIGNUP MODAL (quick) ── -->
+  <div id="modal-signup" class="modal-overlay" onclick="closeOnOverlay(event, 'signup')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('signup')">✕</button>
+      <div class="modal-logo">
+        <div class="logo-icon-lg">🎀</div>
+        <h2>회원가입</h2>
+        <p class="modal-sub">지금 가입하고 신규 회원 10% 할인 쿠폰을 받으세요!</p>
+      </div>
+
+      <div class="social-btns">
+        <button class="btn-social">🟡 카카오</button>
+        <button class="btn-social">🟢 네이버</button>
+        <button class="btn-social">🔵 구글</button>
+      </div>
+
+      <div class="modal-divider">또는 이메일로 가입</div>
+
+      <button class="btn-modal-primary" onclick="closeModal('signup'); showPage('signup');">이메일로 회원가입 →</button>
+
+      <div class="modal-switch">
+        이미 계정이 있으신가요? <button onclick="closeModal('signup'); openModal('login');">로그인하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast">
+    <span id="toast-msg">알림 메시지</span>
+  </div>
+
+  <script>
+    // Page Navigation
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Modal Management
+    function openModal(type) {
+      document.getElementById('modal-' + type).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(type) {
+      document.getElementById('modal-' + type).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeOnOverlay(e, type) {
+      if (e.target === e.currentTarget) closeModal(type);
+    }
+
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ['login','signup'].forEach(t => closeModal(t));
+      }
+    });
+
+    // Login
+    function doLogin() {
+      const id = document.getElementById('login-id').value.trim();
+      const pw = document.getElementById('login-pw').value.trim();
+      if (!id || !pw) {
+        showToast('아이디와 비밀번호를 입력해주세요 🔑');
+        return;
+      }
+      closeModal('login');
+      showToast('로그인되었습니다. 환영합니다! 🎉');
+    }
+
+    // Signup Complete
+    function completeSignup() {
+      showPage('home');
+      showToast('회원가입이 완료되었습니다! 🎀 10% 할인 쿠폰을 지급했습니다');
+    }
+
+    // Toggle All Agree
+    function toggleAllAgree(cb) {
+      document.querySelectorAll('.agree-check').forEach(c => c.checked = cb.checked);
+    }
+
+    // Category Filter
+    function filterCategory(el, cat) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Wish Toggle
+    function toggleWish(btn) {
+      btn.classList.toggle('active');
+      btn.textContent = btn.classList.contains('active') ? '❤️' : '🤍';
+      showToast(btn.classList.contains('active') ? '찜 목록에 추가되었습니다 ❤️' : '찜 목록에서 제거되었습니다');
+    }
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      clearTimeout(toastTimer);
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast').classList.add('show');
+      toastTimer = setTimeout(() => document.getElementById('toast').classList.remove('show'), 3200);
+    }
+  </script>
+</body>
+</html>
